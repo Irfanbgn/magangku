@@ -23,9 +23,12 @@ class ApiClient {
   static const String _tokenKey = 'sanctum_token';
   static const String _userKey = 'auth_user';
 
-  // Android Emulator: http://10.0.2.2:8000/api
-  // HP fisik / jaringan lokal: http://<IP_LAPTOP>:8000/api (jalankan: php artisan serve --host=0.0.0.0)
-  static const String baseUrl = 'http://127.0.0.1:8000/api';
+  // For a USB-connected device, forward port 8000 with `adb reverse tcp:8000 tcp:8000`.
+  // Override with --dart-define=API_BASE_URL=http://<IP_LAPTOP>:8000/api when using Wi-Fi.
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8000/api',
+  );
 
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
   late final Dio dio;
